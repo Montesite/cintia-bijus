@@ -1,8 +1,8 @@
 import VitrineHeader from "@/components/VitrineHeader";
 
 const Vitrine = () => {
-  // Header: 80px, Badge: 63px
-  const iframeHeight = "calc(100vh - 80px - 63px)";
+  // Header: 80px (sem badge nesta página)
+  const iframeHeight = "calc(100vh - 80px)";
 
   return (
     <div className="h-screen overflow-hidden">
