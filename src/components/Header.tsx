@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 import logo from "@/assets/logo-header.png";
 
 const navLinks = [
@@ -76,6 +77,15 @@ const Header = () => {
                 </a>
               </li>
             ))}
+            <li>
+              <Link
+                to="/vitrine"
+                className="font-medium transition-colors duration-200 relative group text-primary-foreground/90 hover:text-primary-foreground"
+              >
+                Vitrine
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full" />
+              </Link>
+            </li>
           </ul>
 
           {/* Mobile Menu Button */}
