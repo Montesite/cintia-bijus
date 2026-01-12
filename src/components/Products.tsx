@@ -1,0 +1,100 @@
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import { Gem, ShoppingBag, Watch, Sparkles } from "lucide-react";
+
+const products = [
+  {
+    icon: ShoppingBag,
+    title: "Roupas femininas",
+    description:
+      "Peças selecionadas com alto padrão de qualidade, do tamanho 36 ao 52. Moda para todas as mulheres.",
+  },
+  {
+    icon: Gem,
+    title: "Bijuterias",
+    description:
+      "Brincos, colares e pulseiras que completam seu look com elegância e sofisticação.",
+  },
+  {
+    icon: Watch,
+    title: "Acessórios",
+    description:
+      "Bolsas, carteiras e acessórios variados para compor produções únicas e versáteis.",
+  },
+  {
+    icon: Sparkles,
+    title: "Novidades",
+    description:
+      "Coleções atualizadas frequentemente, sempre acompanhando as tendências da moda.",
+  },
+];
+
+const Products = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <section id="produtos" className="section-padding bg-secondary/30">
+      <div className="section-container" ref={ref}>
+        {/* Section Title */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4">
+            Nossos produtos
+          </h2>
+          <div className="w-24 h-1 bg-accent mx-auto rounded-full mb-6" />
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Trabalhamos com uma linha completa de roupas e acessórios de moda, voltada 
+            principalmente ao público feminino, unindo sofisticação, conforto e tendências atuais.
+          </p>
+        </motion.div>
+
+        {/* Products Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {products.map((product, index) => (
+            <motion.div
+              key={product.title}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
+              className="bg-card rounded-2xl p-8 text-center shadow-card card-hover border border-border group"
+            >
+              <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-6 group-hover:bg-accent/30 transition-colors">
+                <product.icon className="w-8 h-8 text-accent" />
+              </div>
+              <h3 className="font-display text-xl text-foreground mb-3">
+                {product.title}
+              </h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                {product.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Market Info */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="mt-16 bg-primary rounded-2xl p-8 md:p-12 text-center"
+        >
+          <h3 className="font-display text-2xl md:text-3xl text-primary-foreground mb-4">
+            Grade completa do 36 ao 52
+          </h3>
+          <p className="text-primary-foreground/80 max-w-3xl mx-auto leading-relaxed">
+            Nosso compromisso é com a inclusão, diversidade e valorização de todos os corpos. 
+            Atendemos Lagoa Santa – MG e região, oferecendo peças versáteis para diversas 
+            ocasiões e uma experiência de compra moderna, acolhedora e personalizada.
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default Products;
