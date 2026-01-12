@@ -61,7 +61,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="text-primary-foreground/80 text-lg md:text-xl mb-6 font-light tracking-wide"
+            className="text-primary-foreground/80 text-base sm:text-lg md:text-xl mb-4 sm:mb-6 font-light tracking-wide px-4"
           >
             Moda feminina em Lagoa Santa - MG
           </motion.p>
@@ -80,7 +80,7 @@ const Hero = () => {
               src={logoHero}
               alt=""
               aria-hidden="true"
-              className="h-40 md:h-52 lg:h-64 w-auto mx-auto brightness-0 invert drop-shadow-lg"
+              className="h-28 sm:h-36 md:h-48 lg:h-56 xl:h-64 w-auto mx-auto brightness-0 invert drop-shadow-lg"
             />
           </motion.div>
 
@@ -89,7 +89,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="text-xl md:text-2xl lg:text-3xl text-primary-foreground/90 mb-4 font-display italic"
+            className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-primary-foreground/90 mb-3 sm:mb-4 font-display italic px-4"
           >
             Seu melhor look, todos os dias
           </motion.h2>
@@ -98,7 +98,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
-            className="text-primary-foreground/70 text-lg md:text-xl mb-10 max-w-2xl mx-auto"
+            className="text-primary-foreground/70 text-base sm:text-lg md:text-xl mb-8 sm:mb-10 max-w-2xl mx-auto px-4"
           >
             Elegância, qualidade e estilo para mulheres que valorizam sua beleza única. 
             Roupas, bijuterias e acessórios do tamanho 36 ao 52.
@@ -109,7 +109,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.6 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 px-4"
           >
             <Link to="/vitrine" className="hero-button">
               <ShoppingBag className="w-5 h-5 mr-2" />
