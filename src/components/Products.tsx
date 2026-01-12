@@ -1,6 +1,8 @@
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Gem, ShoppingBag, Watch, Sparkles } from "lucide-react";
+import jewelryImg from "@/assets/jewelry-collection.jpg";
+import bagsImg from "@/assets/accessories-bags.jpg";
 
 const products = [
   {
@@ -94,12 +96,35 @@ const Products = () => {
           ))}
         </div>
 
-        {/* Market Info - SEM BORDA = #cfb798 (secondary) */}
+        {/* Product Images Gallery */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-16 bg-secondary rounded-2xl p-8 md:p-12 text-center"
+          className="mt-16 grid md:grid-cols-2 gap-6"
+        >
+          <div className="rounded-2xl overflow-hidden shadow-card">
+            <img 
+              src={jewelryImg} 
+              alt="Coleção de bijuterias e joias" 
+              className="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div className="rounded-2xl overflow-hidden shadow-card">
+            <img 
+              src={bagsImg} 
+              alt="Coleção de bolsas e acessórios" 
+              className="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+        </motion.div>
+
+        {/* Market Info - SEM BORDA = #cfb798 (secondary) */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="mt-12 bg-secondary rounded-2xl p-8 md:p-12 text-center"
         >
           <h3 className="font-display text-2xl md:text-3xl text-secondary-foreground mb-4">
             Grade completa do 36 ao 52
