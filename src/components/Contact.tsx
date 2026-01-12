@@ -1,0 +1,140 @@
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import { MapPin, Phone, Mail, Clock, Instagram } from "lucide-react";
+
+const contactInfo = [
+  {
+    icon: MapPin,
+    label: "Endereço",
+    value: "Praça Marechal Floriano Peixoto nº 97, Loja 12",
+    subvalue: "Lagoa Santa - MG",
+  },
+  {
+    icon: Phone,
+    label: "Telefone / WhatsApp",
+    value: "(31) 98608-9951",
+    href: "https://wa.me/5531986089951",
+  },
+  {
+    icon: Mail,
+    label: "E-mail",
+    value: "lojacinthia@gmail.com",
+    href: "mailto:lojacinthia@gmail.com",
+  },
+  {
+    icon: Clock,
+    label: "Horário de funcionamento",
+    value: "Segunda a Sexta: 9h às 18h30",
+    subvalue: "Sábado: 9h às 14h",
+  },
+];
+
+const Contact = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <section id="contato" className="section-padding bg-background">
+      <div className="section-container" ref={ref}>
+        {/* Section Title */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4">
+            Entre em contato
+          </h2>
+          <div className="w-24 h-1 bg-accent mx-auto rounded-full mb-6" />
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Venha nos visitar ou entre em contato. Será um prazer atender você!
+          </p>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-12">
+          {/* Contact Info */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <div className="space-y-6">
+              {contactInfo.map((info, index) => (
+                <motion.div
+                  key={info.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
+                  className="flex items-start gap-4 p-4 rounded-xl hover:bg-secondary/50 transition-colors"
+                >
+                  <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                    <info.icon className="w-5 h-5 text-accent" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground mb-1">{info.label}</p>
+                    {info.href ? (
+                      <a
+                        href={info.href}
+                        className="text-foreground font-medium hover:text-accent transition-colors"
+                        target={info.href.startsWith("http") ? "_blank" : undefined}
+                        rel={info.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      >
+                        {info.value}
+                      </a>
+                    ) : (
+                      <p className="text-foreground font-medium">{info.value}</p>
+                    )}
+                    {info.subvalue && (
+                      <p className="text-foreground/80 text-sm mt-1">{info.subvalue}</p>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Social Links */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.4, delay: 0.7 }}
+              className="mt-8 p-6 bg-secondary/50 rounded-xl"
+            >
+              <p className="text-foreground font-medium mb-4">Siga-nos nas redes sociais</p>
+              <a
+                href="https://www.instagram.com/cinthiaalmeida2?igsh=MWhubTE3amdpaWd4dA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-accent hover:text-primary transition-colors"
+              >
+                <Instagram className="w-5 h-5" />
+                <span>@cinthiaalmeida2</span>
+              </a>
+            </motion.div>
+          </motion.div>
+
+          {/* Map */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="h-[400px] lg:h-full min-h-[400px] rounded-2xl overflow-hidden shadow-card border border-border"
+          >
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d468.5947694073445!2d-43.89496465!3d-19.62808065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa67d5f4d10716b%3A0xdc261d00180ace9a!2sLoja%20Cinthia%20Almeida!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Localização da Loja Cinthia Almeida"
+            />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;
