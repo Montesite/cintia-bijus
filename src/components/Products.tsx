@@ -46,14 +46,14 @@ const Products = () => {
           <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4">
             Nossos produtos
           </h2>
-          <div className="w-24 h-1 bg-secondary mx-auto rounded-full mb-6" />
+          <div className="w-24 h-1 bg-primary mx-auto rounded-full mb-6" />
           <p className="text-foreground/70 text-lg max-w-2xl mx-auto">
             Trabalhamos com uma linha completa de roupas e acessórios de moda, voltada 
             principalmente ao público feminino, unindo sofisticação, conforto e tendências atuais.
           </p>
         </motion.div>
 
-        {/* Products Grid - COM BORDA = #cfb798 (secondary) */}
+        {/* Products Grid - COM BORDA = #4b4135 (card/primary) */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {products.map((product, index) => (
             <motion.div
@@ -61,32 +61,32 @@ const Products = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-              className="bg-secondary rounded-2xl p-8 text-center shadow-card card-hover border border-accent group"
+              className="bg-card rounded-2xl p-8 text-center shadow-card card-hover border border-border group"
             >
-              <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-6 group-hover:bg-primary/10 transition-colors">
-                <product.icon className="w-8 h-8 text-primary" />
+              <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mx-auto mb-6 group-hover:bg-primary-foreground/20 transition-colors">
+                <product.icon className="w-8 h-8 text-card-foreground" />
               </div>
-              <h3 className="font-display text-xl text-secondary-foreground mb-3">
+              <h3 className="font-display text-xl text-card-foreground mb-3">
                 {product.title}
               </h3>
-              <p className="text-secondary-foreground/70 text-sm leading-relaxed">
+              <p className="text-card-foreground/70 text-sm leading-relaxed">
                 {product.description}
               </p>
             </motion.div>
           ))}
         </div>
 
-        {/* Market Info - SEM BORDA = #f8f8f0 (muted) */}
+        {/* Market Info - SEM BORDA = #cfb798 (secondary) */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-16 bg-muted rounded-2xl p-8 md:p-12 text-center"
+          className="mt-16 bg-secondary rounded-2xl p-8 md:p-12 text-center"
         >
-          <h3 className="font-display text-2xl md:text-3xl text-muted-foreground mb-4">
+          <h3 className="font-display text-2xl md:text-3xl text-secondary-foreground mb-4">
             Grade completa do 36 ao 52
           </h3>
-          <p className="text-muted-foreground/80 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-secondary-foreground/80 max-w-3xl mx-auto leading-relaxed">
             Nosso compromisso é com a inclusão, diversidade e valorização de todos os corpos. 
             Atendemos Lagoa Santa – MG e região, oferecendo peças versáteis para diversas 
             ocasiões e uma experiência de compra moderna, acolhedora e personalizada.

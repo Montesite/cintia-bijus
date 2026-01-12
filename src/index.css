@@ -5,13 +5,13 @@
 @layer base {
   :root {
     /* Paleta Cinthia Almeida - Moda Feminina */
-    /* #4b4135 - Marrom escuro principal */
-    --background: 33 17% 25%;
-    --foreground: 60 40% 96%;
+    /* #f8f8f0 - Creme claro como background geral */
+    --background: 60 40% 96%;
+    --foreground: 33 17% 25%;
 
-    /* #f8f8f0 - Creme claro para cards */
-    --card: 60 40% 96%;
-    --card-foreground: 33 17% 25%;
+    /* #4b4135 - Marrom escuro para cards COM BORDA */
+    --card: 33 17% 25%;
+    --card-foreground: 60 40% 96%;
 
     --popover: 60 40% 96%;
     --popover-foreground: 33 17% 25%;
@@ -20,42 +20,42 @@
     --primary: 33 17% 25%;
     --primary-foreground: 60 40% 96%;
 
-    /* #cfb798 - Bege dourado */
+    /* #cfb798 - Bege dourado para divisões SEM BORDA */
     --secondary: 34 40% 70%;
     --secondary-foreground: 33 17% 20%;
 
-    /* #f8f8f0 - Creme */
-    --muted: 60 40% 96%;
-    --muted-foreground: 33 17% 35%;
+    /* #cfb798 - Bege dourado */
+    --muted: 34 40% 70%;
+    --muted-foreground: 33 17% 25%;
 
-    /* #cfb798 - Bege dourado como destaque */
-    --accent: 34 40% 70%;
-    --accent-foreground: 33 17% 20%;
+    /* #4b4135 - Marrom escuro como destaque */
+    --accent: 33 17% 25%;
+    --accent-foreground: 60 40% 96%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 60 40% 96%;
 
-    --border: 34 30% 75%;
+    --border: 33 17% 30%;
     --input: 34 30% 75%;
-    --ring: 34 40% 70%;
+    --ring: 33 17% 25%;
 
     --radius: 0.5rem;
 
     /* Sidebar */
-    --sidebar-background: 33 17% 25%;
-    --sidebar-foreground: 60 40% 96%;
-    --sidebar-primary: 34 40% 70%;
-    --sidebar-primary-foreground: 33 17% 20%;
+    --sidebar-background: 60 40% 96%;
+    --sidebar-foreground: 33 17% 25%;
+    --sidebar-primary: 33 17% 25%;
+    --sidebar-primary-foreground: 60 40% 96%;
     --sidebar-accent: 34 40% 70%;
     --sidebar-accent-foreground: 33 17% 20%;
-    --sidebar-border: 34 30% 75%;
-    --sidebar-ring: 34 40% 70%;
+    --sidebar-border: 33 17% 30%;
+    --sidebar-ring: 33 17% 25%;
 
     /* Custom Tokens */
     --hero-gradient: linear-gradient(135deg, hsl(33 17% 25%) 0%, hsl(30 17% 18%) 100%);
     --gold-gradient: linear-gradient(135deg, hsl(34 40% 70%) 0%, hsl(34 45% 75%) 100%);
-    --shadow-elegant: 0 10px 40px -10px hsl(33 17% 15% / 0.3);
-    --shadow-card: 0 4px 20px -4px hsl(33 17% 15% / 0.15);
+    --shadow-elegant: 0 10px 40px -10px hsl(33 17% 15% / 0.2);
+    --shadow-card: 0 4px 20px -4px hsl(33 17% 15% / 0.1);
   }
 
   .dark {
