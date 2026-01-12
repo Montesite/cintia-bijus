@@ -5,55 +5,57 @@
 @layer base {
   :root {
     /* Paleta Cinthia Almeida - Moda Feminina */
-    --background: 40 20% 98%;
-    --foreground: 30 25% 20%;
+    /* #4b4135 - Marrom escuro principal */
+    --background: 33 17% 25%;
+    --foreground: 60 40% 96%;
 
-    --card: 40 30% 99%;
-    --card-foreground: 30 25% 20%;
+    /* #f8f8f0 - Creme claro para cards */
+    --card: 60 40% 96%;
+    --card-foreground: 33 17% 25%;
 
-    --popover: 40 30% 99%;
-    --popover-foreground: 30 25% 20%;
+    --popover: 60 40% 96%;
+    --popover-foreground: 33 17% 25%;
 
-    /* Marrom Bronze - Cor principal da marca */
-    --primary: 35 24% 29%;
-    --primary-foreground: 40 20% 98%;
+    /* #4b4135 - Marrom escuro como primary */
+    --primary: 33 17% 25%;
+    --primary-foreground: 60 40% 96%;
 
-    /* Bege suave */
-    --secondary: 35 25% 94%;
-    --secondary-foreground: 35 24% 29%;
+    /* #cfb798 - Bege dourado */
+    --secondary: 34 40% 70%;
+    --secondary-foreground: 33 17% 20%;
 
-    /* Tons neutros */
-    --muted: 35 15% 92%;
-    --muted-foreground: 30 15% 45%;
+    /* #f8f8f0 - Creme */
+    --muted: 60 40% 96%;
+    --muted-foreground: 33 17% 35%;
 
-    /* Dourado - Destaque */
-    --accent: 38 45% 55%;
-    --accent-foreground: 40 20% 98%;
+    /* #cfb798 - Bege dourado como destaque */
+    --accent: 34 40% 70%;
+    --accent-foreground: 33 17% 20%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 60 40% 96%;
 
-    --border: 35 20% 88%;
-    --input: 35 20% 88%;
-    --ring: 35 24% 29%;
+    --border: 34 30% 75%;
+    --input: 34 30% 75%;
+    --ring: 34 40% 70%;
 
     --radius: 0.5rem;
 
     /* Sidebar */
-    --sidebar-background: 40 20% 98%;
-    --sidebar-foreground: 30 25% 20%;
-    --sidebar-primary: 35 24% 29%;
-    --sidebar-primary-foreground: 40 20% 98%;
-    --sidebar-accent: 35 25% 94%;
-    --sidebar-accent-foreground: 35 24% 29%;
-    --sidebar-border: 35 20% 88%;
-    --sidebar-ring: 38 45% 55%;
+    --sidebar-background: 33 17% 25%;
+    --sidebar-foreground: 60 40% 96%;
+    --sidebar-primary: 34 40% 70%;
+    --sidebar-primary-foreground: 33 17% 20%;
+    --sidebar-accent: 34 40% 70%;
+    --sidebar-accent-foreground: 33 17% 20%;
+    --sidebar-border: 34 30% 75%;
+    --sidebar-ring: 34 40% 70%;
 
     /* Custom Tokens */
-    --hero-gradient: linear-gradient(135deg, hsl(35 24% 29%) 0%, hsl(30 20% 22%) 100%);
-    --gold-gradient: linear-gradient(135deg, hsl(38 45% 55%) 0%, hsl(35 50% 65%) 100%);
-    --shadow-elegant: 0 10px 40px -10px hsl(35 24% 29% / 0.15);
-    --shadow-card: 0 4px 20px -4px hsl(35 24% 29% / 0.1);
+    --hero-gradient: linear-gradient(135deg, hsl(33 17% 25%) 0%, hsl(30 17% 18%) 100%);
+    --gold-gradient: linear-gradient(135deg, hsl(34 40% 70%) 0%, hsl(34 45% 75%) 100%);
+    --shadow-elegant: 0 10px 40px -10px hsl(33 17% 15% / 0.3);
+    --shadow-card: 0 4px 20px -4px hsl(33 17% 15% / 0.15);
   }
 
   .dark {

@@ -1,5 +1,5 @@
 import { Instagram, Mail, Phone, MapPin } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo-header.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
