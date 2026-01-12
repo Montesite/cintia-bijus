@@ -17,7 +17,7 @@ const About = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="sobre" className="section-padding bg-background">
+    <section id="sobre" className="section-padding bg-muted">
       <div className="section-container" ref={ref}>
         {/* Section Title */}
         <motion.div
@@ -26,10 +26,10 @@ const About = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4">
+          <h2 className="font-display text-4xl md:text-5xl text-primary mb-4">
             Nossa história
           </h2>
-          <div className="w-24 h-1 bg-accent mx-auto rounded-full" />
+          <div className="w-24 h-1 bg-secondary mx-auto rounded-full" />
         </motion.div>
 
         {/* History */}
@@ -40,19 +40,19 @@ const About = () => {
           className="max-w-4xl mx-auto mb-20"
         >
           <div className="bg-secondary/50 rounded-2xl p-8 md:p-12 shadow-card">
-            <p className="text-foreground/80 text-lg leading-relaxed mb-6">
+            <p className="text-primary/80 text-lg leading-relaxed mb-6">
               A <strong className="text-primary">Cinthia Almeida</strong> nasceu em 2007, na cidade de 
               Lagoa Santa – MG, movida por um sonho simples, mas poderoso: vestir mulheres com qualidade, 
               bom gosto e elegância, valorizando a beleza única de cada uma.
             </p>
-            <p className="text-foreground/80 text-lg leading-relaxed mb-6">
+            <p className="text-primary/80 text-lg leading-relaxed mb-6">
               Desde o início, a loja foi pensada para ser mais do que um ponto de vendas. Nosso propósito 
               sempre foi criar um espaço acolhedor, onde cada cliente se sentisse especial, confiante e 
               bem atendida. Ao longo dos anos, acompanhamos as transformações da moda e o crescimento da 
               cidade, sem jamais abrir mão daquilo que nos trouxe até aqui: respeito, dedicação e paixão 
               por servir.
             </p>
-            <p className="text-foreground/80 text-lg leading-relaxed">
+            <p className="text-primary/80 text-lg leading-relaxed">
               Hoje, a <strong className="text-primary">Cinthia Almeida</strong> é reconhecida em Lagoa Santa 
               como sinônimo de estilo, cuidado e credibilidade. Seguimos todos os dias com o mesmo desejo 
               de 2007: ajudar cada mulher a se vestir de si mesma, com elegância e personalidade.
@@ -67,13 +67,13 @@ const About = () => {
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="bg-card rounded-2xl p-8 shadow-card card-hover border border-border"
+            className="bg-card rounded-2xl p-8 shadow-card card-hover border border-secondary"
           >
-            <div className="w-14 h-14 rounded-full bg-accent/20 flex items-center justify-center mb-6">
-              <Heart className="w-7 h-7 text-accent" />
+            <div className="w-14 h-14 rounded-full bg-secondary flex items-center justify-center mb-6">
+              <Heart className="w-7 h-7 text-primary" />
             </div>
-            <h3 className="font-display text-2xl text-foreground mb-4">Nossa missão</h3>
-            <p className="text-muted-foreground leading-relaxed">
+            <h3 className="font-display text-2xl text-card-foreground mb-4">Nossa missão</h3>
+            <p className="text-card-foreground/70 leading-relaxed">
               Oferecer moda acessível, atual e de alta qualidade, valorizando a beleza, a autoestima 
               e a identidade de cada cliente, com atendimento humanizado, transparência e o compromisso 
               de proporcionar uma experiência de compra encantadora.
@@ -85,13 +85,13 @@ const About = () => {
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="bg-card rounded-2xl p-8 shadow-card card-hover border border-border"
+            className="bg-card rounded-2xl p-8 shadow-card card-hover border border-secondary"
           >
-            <div className="w-14 h-14 rounded-full bg-accent/20 flex items-center justify-center mb-6">
-              <Eye className="w-7 h-7 text-accent" />
+            <div className="w-14 h-14 rounded-full bg-secondary flex items-center justify-center mb-6">
+              <Eye className="w-7 h-7 text-primary" />
             </div>
-            <h3 className="font-display text-2xl text-foreground mb-4">Nossa visão</h3>
-            <p className="text-muted-foreground leading-relaxed">
+            <h3 className="font-display text-2xl text-card-foreground mb-4">Nossa visão</h3>
+            <p className="text-card-foreground/70 leading-relaxed">
               Ser referência regional em moda feminina, reconhecida pela excelência no atendimento, 
               qualidade dos produtos e por transformar a forma como nossas clientes se veem e se sentem, 
               fortalecendo autoestima e confiança em cada detalhe.
@@ -106,7 +106,7 @@ const About = () => {
           transition={{ duration: 0.6, delay: 0.5 }}
           className="text-center"
         >
-          <h3 className="font-display text-2xl text-foreground mb-8">Nossos valores</h3>
+          <h3 className="font-display text-2xl text-primary mb-8">Nossos valores</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {values.map((value, index) => (
               <motion.div
@@ -116,8 +116,8 @@ const About = () => {
                 transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
                 className="bg-secondary/50 rounded-xl p-4 text-center hover:bg-secondary transition-colors"
               >
-                <value.icon className="w-8 h-8 text-accent mx-auto mb-2" />
-                <p className="text-sm text-foreground/80 font-medium">{value.label}</p>
+                <value.icon className="w-8 h-8 text-primary mx-auto mb-2" />
+                <p className="text-sm text-primary/80 font-medium">{value.label}</p>
               </motion.div>
             ))}
           </div>

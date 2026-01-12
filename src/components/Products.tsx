@@ -34,7 +34,7 @@ const Products = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="produtos" className="section-padding bg-secondary/30">
+    <section id="produtos" className="section-padding bg-secondary">
       <div className="section-container" ref={ref}>
         {/* Section Title */}
         <motion.div
@@ -43,11 +43,11 @@ const Products = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4">
+          <h2 className="font-display text-4xl md:text-5xl text-secondary-foreground mb-4">
             Nossos produtos
           </h2>
-          <div className="w-24 h-1 bg-accent mx-auto rounded-full mb-6" />
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <div className="w-24 h-1 bg-primary mx-auto rounded-full mb-6" />
+          <p className="text-secondary-foreground/70 text-lg max-w-2xl mx-auto">
             Trabalhamos com uma linha completa de roupas e acessórios de moda, voltada 
             principalmente ao público feminino, unindo sofisticação, conforto e tendências atuais.
           </p>
@@ -61,15 +61,15 @@ const Products = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-              className="bg-card rounded-2xl p-8 text-center shadow-card card-hover border border-border group"
+              className="bg-muted rounded-2xl p-8 text-center shadow-card card-hover border border-secondary group"
             >
-              <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-6 group-hover:bg-accent/30 transition-colors">
-                <product.icon className="w-8 h-8 text-accent" />
+              <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mx-auto mb-6 group-hover:bg-primary/20 transition-colors">
+                <product.icon className="w-8 h-8 text-primary" />
               </div>
-              <h3 className="font-display text-xl text-foreground mb-3">
+              <h3 className="font-display text-xl text-primary mb-3">
                 {product.title}
               </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
+              <p className="text-primary/70 text-sm leading-relaxed">
                 {product.description}
               </p>
             </motion.div>
