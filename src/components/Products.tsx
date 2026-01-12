@@ -63,7 +63,7 @@ const Products = () => {
               transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
               className="bg-card rounded-2xl p-8 text-center shadow-card card-hover border border-border group"
             >
-              <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mx-auto mb-6 group-hover:bg-primary-foreground/20 transition-colors">
+              <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mx-auto mb-6">
                 <product.icon className="w-8 h-8 text-card-foreground" />
               </div>
               <h3 className="font-display text-xl text-card-foreground mb-3">
