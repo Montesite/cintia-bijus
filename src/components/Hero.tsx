@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Instagram } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logoHero from "@/assets/logo-hero.png";
 
 const Hero = () => {
   const handleContactClick = () => {
@@ -59,10 +59,10 @@ const Hero = () => {
             className="mb-6"
           >
             <img
-              src={logo}
+              src={logoHero}
               alt=""
               aria-hidden="true"
-              className="h-32 md:h-40 lg:h-48 w-auto mx-auto brightness-0 invert"
+              className="h-40 md:h-52 lg:h-64 w-auto mx-auto brightness-0 invert"
             />
           </motion.div>
 
