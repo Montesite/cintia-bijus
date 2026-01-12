@@ -31,7 +31,7 @@ const contactInfo = [
 
 const Contact = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -57,7 +57,7 @@ const Contact = () => {
         {/* Section Title */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
@@ -74,7 +74,7 @@ const Contact = () => {
           {/* Contact Info - SEM BORDA = #cfb798 (secondary) */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="bg-secondary rounded-2xl p-6"
           >
@@ -83,7 +83,7 @@ const Contact = () => {
                 <motion.div
                   key={info.label}
                   initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
                   className="flex items-start gap-4 p-4 rounded-xl hover:bg-primary/10 transition-colors"
                 >
@@ -115,7 +115,7 @@ const Contact = () => {
             {/* Social Links - COM BORDA */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.4, delay: 0.7 }}
               className="mt-6 p-6 bg-card rounded-xl border border-border"
             >
@@ -134,8 +134,8 @@ const Contact = () => {
 
           {/* Map - COM BORDA */}
           <motion.div
-            initial={{ opacity: 0, x: 30, scale: 0.95 }}
-            animate={isInView ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 30, scale: 0.95 }}
+            initial={{ opacity: 0, x: 30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4 }}
             className="h-[400px] lg:h-full min-h-[400px] rounded-2xl overflow-hidden shadow-card border-2 border-primary"
           >
