@@ -14,7 +14,7 @@ const values = [
 
 const About = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false, margin: "-100px" });
   
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -40,7 +40,7 @@ const About = () => {
         {/* Section Title */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
@@ -53,8 +53,8 @@ const About = () => {
         {/* History - SEM BORDA = #cfb798 (secondary/muted) */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
           className="max-w-4xl mx-auto mb-20"
         >
           <div className="bg-secondary rounded-2xl p-8 md:p-12 shadow-card">
@@ -83,8 +83,8 @@ const About = () => {
           {/* Mission */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
             className="bg-card rounded-2xl p-8 shadow-card card-hover border border-border"
           >
             <div className="w-14 h-14 rounded-full bg-secondary flex items-center justify-center mb-6">
@@ -101,8 +101,8 @@ const About = () => {
           {/* Vision */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
             className="bg-card rounded-2xl p-8 shadow-card card-hover border border-border"
           >
             <div className="w-14 h-14 rounded-full bg-secondary flex items-center justify-center mb-6">
@@ -120,8 +120,8 @@ const About = () => {
         {/* Values - SEM BORDA = #cfb798 (secondary) */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.5 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
           className="text-center"
         >
           <h3 className="font-display text-2xl text-foreground mb-8">Nossos valores</h3>
@@ -130,8 +130,8 @@ const About = () => {
               <motion.div
                 key={value.label}
                 initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 0.4, delay: 0.5 + index * 0.05 }}
                 className="bg-secondary rounded-xl p-4 text-center hover:bg-primary hover:text-primary-foreground transition-colors group"
               >
                 <value.icon className="w-8 h-8 text-primary mx-auto mb-2 group-hover:text-primary-foreground transition-colors" />
@@ -144,8 +144,8 @@ const About = () => {
         {/* Tagline */}
         <motion.p
           initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 1 }}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
           className="text-center mt-12 font-display text-xl md:text-2xl text-primary italic"
         >
           "Cinthia Almeida — Vista-se de você."
