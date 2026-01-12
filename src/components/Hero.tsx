@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Instagram } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 const Hero = () => {
   const handleContactClick = () => {
@@ -47,15 +48,23 @@ const Hero = () => {
             Moda feminina em Lagoa Santa - MG
           </motion.p>
 
-          {/* H1 - Nome da empresa */}
-          <motion.h1
+          {/* H1 - Nome da empresa (oculto visualmente para SEO) */}
+          <h1 className="sr-only">Cinthia Almeida - Moda Feminina</h1>
+          
+          {/* Logo visual no lugar do H1 */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="font-display text-5xl md:text-7xl lg:text-8xl text-primary-foreground mb-6 leading-tight"
+            className="mb-6"
           >
-            Cinthia Almeida
-          </motion.h1>
+            <img
+              src={logo}
+              alt=""
+              aria-hidden="true"
+              className="h-32 md:h-40 lg:h-48 w-auto mx-auto brightness-0 invert"
+            />
+          </motion.div>
 
           {/* H2 - Descrição */}
           <motion.h2
