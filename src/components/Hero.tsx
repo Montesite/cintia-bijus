@@ -1,10 +1,21 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Instagram, ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useRef } from "react";
 import logoHero from "@/assets/logo-hero.png";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const Hero = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"]
+  });
+
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+
   const handleContactClick = () => {
     const contactSection = document.querySelector("#contato");
     if (contactSection) {
@@ -19,19 +30,26 @@ const Hero = () => {
 
   return (
     <section
+      ref={ref}
       id="inicio"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
     >
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${heroBg})` }}
+      {/* Background Image with Parallax */}
+      <motion.div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-110"
+        style={{ 
+          backgroundImage: `url(${heroBg})`,
+          y: backgroundY
+        }}
       />
       
       {/* Dark Overlay */}
       <div className="absolute inset-0 bg-primary/75" />
 
-      <div className="section-container relative z-10 text-center">
+      <motion.div 
+        className="section-container relative z-10 text-center"
+        style={{ y: textY, opacity }}
+      >
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -111,7 +129,7 @@ const Hero = () => {
             </a>
           </motion.div>
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Decorative bottom wave */}
       <div className="absolute bottom-0 left-0 right-0">

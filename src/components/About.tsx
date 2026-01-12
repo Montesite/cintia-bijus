@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Heart, Eye, Award, Users, Star, Clock } from "lucide-react";
@@ -15,10 +15,28 @@ const values = [
 const About = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"]
+  });
+
+  const y1 = useTransform(scrollYProgress, [0, 1], [100, -100]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [50, -50]);
 
   return (
-    <section id="sobre" className="section-padding bg-background">
-      <div className="section-container" ref={ref}>
+    <section id="sobre" className="section-padding bg-background relative overflow-hidden">
+      {/* Decorative parallax elements */}
+      <motion.div 
+        className="absolute top-20 -left-20 w-40 h-40 rounded-full bg-primary/5 blur-3xl"
+        style={{ y: y1 }}
+      />
+      <motion.div 
+        className="absolute bottom-20 -right-20 w-60 h-60 rounded-full bg-secondary/30 blur-3xl"
+        style={{ y: y2 }}
+      />
+      
+      <div className="section-container relative z-10" ref={ref}>
         {/* Section Title */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}

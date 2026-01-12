@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Gem, ShoppingBag, Watch, Sparkles } from "lucide-react";
 
@@ -33,9 +33,27 @@ const Products = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"]
+  });
+
+  const y1 = useTransform(scrollYProgress, [0, 1], [80, -80]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [-60, 60]);
+
   return (
-    <section id="produtos" className="section-padding bg-background">
-      <div className="section-container" ref={ref}>
+    <section id="produtos" className="section-padding bg-background relative overflow-hidden">
+      {/* Decorative parallax elements */}
+      <motion.div 
+        className="absolute top-40 -right-32 w-64 h-64 rounded-full bg-primary/5 blur-3xl"
+        style={{ y: y1 }}
+      />
+      <motion.div 
+        className="absolute bottom-40 -left-32 w-48 h-48 rounded-full bg-secondary/40 blur-3xl"
+        style={{ y: y2 }}
+      />
+
+      <div className="section-container relative z-10" ref={ref}>
         {/* Section Title */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
