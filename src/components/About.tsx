@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Heart, Eye, Award, Users, Star, Clock } from "lucide-react";
+import aboutStoreImg from "@/assets/about-store.jpg";
 
 const values = [
   { icon: Heart, label: "Respeito às pessoas" },
@@ -50,31 +51,39 @@ const About = () => {
           <div className="w-24 h-1 bg-primary mx-auto rounded-full" />
         </motion.div>
 
-        {/* History - SEM BORDA = #cfb798 (secondary/muted) */}
+        {/* History with Image */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="max-w-4xl mx-auto mb-20"
+          className="max-w-6xl mx-auto mb-20"
         >
-          <div className="bg-secondary rounded-2xl p-8 md:p-12 shadow-card">
-            <p className="text-secondary-foreground text-lg leading-relaxed mb-6">
-              A <strong className="text-primary">Cinthia Almeida</strong> nasceu em 2007, na cidade de 
-              Lagoa Santa – MG, movida por um sonho simples, mas poderoso: vestir mulheres com qualidade, 
-              bom gosto e elegância, valorizando a beleza única de cada uma.
-            </p>
-            <p className="text-secondary-foreground text-lg leading-relaxed mb-6">
-              Desde o início, a loja foi pensada para ser mais do que um ponto de vendas. Nosso propósito 
-              sempre foi criar um espaço acolhedor, onde cada cliente se sentisse especial, confiante e 
-              bem atendida. Ao longo dos anos, acompanhamos as transformações da moda e o crescimento da 
-              cidade, sem jamais abrir mão daquilo que nos trouxe até aqui: respeito, dedicação e paixão 
-              por servir.
-            </p>
-            <p className="text-secondary-foreground text-lg leading-relaxed">
-              Hoje, a <strong className="text-primary">Cinthia Almeida</strong> é reconhecida em Lagoa Santa 
-              como sinônimo de estilo, cuidado e credibilidade. Seguimos todos os dias com o mesmo desejo 
-              de 2007: ajudar cada mulher a se vestir de si mesma, com elegância e personalidade.
-            </p>
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            {/* Image */}
+            <div className="rounded-2xl overflow-hidden shadow-card">
+              <img 
+                src={aboutStoreImg} 
+                alt="Interior da loja Cinthia Almeida" 
+                className="w-full h-64 lg:h-80 object-cover"
+              />
+            </div>
+            
+            {/* Text */}
+            <div className="bg-secondary rounded-2xl p-8 shadow-card">
+              <p className="text-secondary-foreground text-lg leading-relaxed mb-6">
+                A <strong className="text-primary">Cinthia Almeida</strong> nasceu em 2007, na cidade de 
+                Lagoa Santa – MG, movida por um sonho simples, mas poderoso: vestir mulheres com qualidade, 
+                bom gosto e elegância, valorizando a beleza única de cada uma.
+              </p>
+              <p className="text-secondary-foreground text-lg leading-relaxed mb-6">
+                Desde o início, a loja foi pensada para ser mais do que um ponto de vendas. Nosso propósito 
+                sempre foi criar um espaço acolhedor, onde cada cliente se sentisse especial e bem atendida.
+              </p>
+              <p className="text-secondary-foreground text-lg leading-relaxed">
+                Hoje, a <strong className="text-primary">Cinthia Almeida</strong> é reconhecida em Lagoa Santa 
+                como sinônimo de estilo, cuidado e credibilidade.
+              </p>
+            </div>
           </div>
         </motion.div>
 
