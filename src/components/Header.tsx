@@ -57,7 +57,7 @@ const Header = () => {
             <img
               src={logo}
               alt="Cinthia Almeida - Moda Feminina"
-              className={`h-12 w-auto transition-all duration-300 ${!isScrolled ? "brightness-0 invert" : ""}`}
+              className={`h-16 w-auto transition-all duration-300 ${!isScrolled ? "brightness-0 invert" : ""}`}
             />
           </a>
 
