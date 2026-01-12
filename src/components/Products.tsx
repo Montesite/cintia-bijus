@@ -31,7 +31,7 @@ const products = [
 
 const Products = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -57,7 +57,7 @@ const Products = () => {
         {/* Section Title */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
@@ -77,7 +77,7 @@ const Products = () => {
             <motion.div
               key={product.title}
               initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
               className="bg-card rounded-2xl p-8 text-center shadow-card card-hover border border-border group"
             >
@@ -97,7 +97,7 @@ const Products = () => {
         {/* Market Info - SEM BORDA = #cfb798 (secondary) */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.5 }}
           className="mt-16 bg-secondary rounded-2xl p-8 md:p-12 text-center"
         >

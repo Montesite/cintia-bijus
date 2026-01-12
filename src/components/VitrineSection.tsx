@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 
 const VitrineSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -30,7 +30,7 @@ const VitrineSection = () => {
       <div className="section-container relative z-10" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
@@ -45,8 +45,8 @@ const VitrineSection = () => {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.95 }}
-          animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 30, scale: 0.95 }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="bg-card rounded-2xl p-8 md:p-12 text-center border border-border"
         >
