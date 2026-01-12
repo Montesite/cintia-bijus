@@ -5,20 +5,20 @@
 @layer base {
   :root {
     /* Paleta Cinthia Almeida - Moda Feminina */
-    /* #4b4135 - Marrom escuro como background geral */
-    --background: 33 17% 25%;
-    --foreground: 60 40% 96%;
+    /* #cfb798 - Bege dourado como background geral */
+    --background: 34 40% 70%;
+    --foreground: 33 17% 20%;
 
-    /* #cfb798 - Bege dourado para cards COM BORDA */
-    --card: 34 40% 70%;
-    --card-foreground: 33 17% 20%;
+    /* #4b4135 - Marrom escuro para cards COM BORDA */
+    --card: 33 17% 25%;
+    --card-foreground: 60 40% 96%;
 
-    --popover: 33 17% 25%;
-    --popover-foreground: 60 40% 96%;
+    --popover: 34 40% 70%;
+    --popover-foreground: 33 17% 20%;
 
-    /* #cfb798 - Bege dourado como primary */
-    --primary: 34 40% 70%;
-    --primary-foreground: 33 17% 20%;
+    /* #4b4135 - Marrom escuro como primary */
+    --primary: 33 17% 25%;
+    --primary-foreground: 60 40% 96%;
 
     /* #f8f8f0 - Creme claro para divisões SEM BORDA */
     --secondary: 60 40% 96%;
