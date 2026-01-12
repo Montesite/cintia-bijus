@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ShoppingBag, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -7,9 +7,27 @@ const VitrineSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"]
+  });
+
+  const y1 = useTransform(scrollYProgress, [0, 1], [60, -60]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [-40, 40]);
+
   return (
-    <section id="vitrine" className="section-padding bg-background">
-      <div className="section-container" ref={ref}>
+    <section id="vitrine" className="section-padding bg-background relative overflow-hidden">
+      {/* Decorative parallax elements */}
+      <motion.div 
+        className="absolute top-20 -left-20 w-52 h-52 rounded-full bg-primary/5 blur-3xl"
+        style={{ y: y1 }}
+      />
+      <motion.div 
+        className="absolute bottom-20 -right-20 w-40 h-40 rounded-full bg-secondary/40 blur-3xl"
+        style={{ y: y2 }}
+      />
+
+      <div className="section-container relative z-10" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}

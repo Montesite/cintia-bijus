@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Instagram, Heart, Camera } from "lucide-react";
 
@@ -6,9 +6,27 @@ const InstagramSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"]
+  });
+
+  const y1 = useTransform(scrollYProgress, [0, 1], [70, -70]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [-50, 50]);
+
   return (
-    <section id="instagram" className="section-padding bg-background">
-      <div className="section-container" ref={ref}>
+    <section id="instagram" className="section-padding bg-background relative overflow-hidden">
+      {/* Decorative parallax elements */}
+      <motion.div 
+        className="absolute top-32 -right-24 w-56 h-56 rounded-full bg-primary/5 blur-3xl"
+        style={{ y: y1 }}
+      />
+      <motion.div 
+        className="absolute bottom-32 -left-24 w-44 h-44 rounded-full bg-secondary/40 blur-3xl"
+        style={{ y: y2 }}
+      />
+
+      <div className="section-container relative z-10" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
