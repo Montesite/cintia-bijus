@@ -1,0 +1,65 @@
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import { ShoppingBag, ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
+
+const VitrineSection = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <section id="vitrine" className="section-padding bg-background">
+      <div className="section-container" ref={ref}>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12"
+        >
+          <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4">
+            Nossa Vitrine
+          </h2>
+          <div className="w-24 h-1 bg-primary mx-auto rounded-full mb-6" />
+          <p className="text-foreground/70 text-lg max-w-2xl mx-auto">
+            Explore nossa coleção completa de roupas, bijuterias e acessórios. 
+            Peças selecionadas com carinho para valorizar sua beleza única.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="bg-card rounded-2xl p-8 md:p-12 text-center border border-border"
+        >
+          <div className="w-20 h-20 rounded-full bg-secondary flex items-center justify-center mx-auto mb-6">
+            <ShoppingBag className="w-10 h-10 text-secondary-foreground" />
+          </div>
+          
+          <h3 className="font-display text-2xl md:text-3xl text-card-foreground mb-4">
+            Confira nossas peças
+          </h3>
+          
+          <p className="text-card-foreground/80 max-w-2xl mx-auto mb-8 leading-relaxed">
+            Navegue por nossa vitrine virtual e descubra as últimas tendências em moda feminina. 
+            Do tamanho 36 ao 52, temos opções para todas as mulheres que buscam estilo e conforto.
+          </p>
+          
+          <Link
+            to="/vitrine"
+            className="inline-flex items-center justify-center px-8 py-4 text-base font-medium 
+                       rounded-full transition-all duration-300 ease-out
+                       bg-secondary text-secondary-foreground
+                       hover:shadow-lg hover:scale-105
+                       focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2"
+          >
+            <ExternalLink className="w-5 h-5 mr-2" />
+            Acessar Vitrine
+          </Link>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default VitrineSection;
