@@ -56,12 +56,12 @@ const Header = () => {
             <img
               src={logo}
               alt="Cinthia Almeida - Moda Feminina"
-              className="h-16 w-auto brightness-0 invert"
+              className="h-12 sm:h-14 md:h-16 w-auto brightness-0 invert"
             />
           </a>
 
           {/* Desktop Navigation */}
-          <ul className="hidden md:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
@@ -91,7 +91,7 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 transition-colors text-primary-foreground hover:text-primary-foreground/80"
+            className="lg:hidden p-2 transition-colors text-primary-foreground hover:text-primary-foreground/80"
             aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -106,7 +106,7 @@ const Header = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background border-t border-border"
+            className="lg:hidden bg-primary border-t border-primary-foreground/20"
           >
             <ul className="section-container py-4 space-y-2">
               {navLinks.map((link) => (
@@ -117,12 +117,21 @@ const Header = () => {
                       e.preventDefault();
                       handleNavClick(link.href);
                     }}
-                    className="block py-3 text-foreground/80 hover:text-primary font-medium transition-colors"
+                    className="block py-3 text-primary-foreground/80 hover:text-primary-foreground font-medium transition-colors"
                   >
                     {link.label}
                   </a>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/vitrine"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block py-3 text-primary-foreground/80 hover:text-primary-foreground font-medium transition-colors"
+                >
+                  Vitrine
+                </Link>
+              </li>
             </ul>
           </motion.div>
         )}

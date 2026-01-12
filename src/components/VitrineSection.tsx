@@ -33,13 +33,13 @@ const VitrineSection = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-10 md:mb-12"
         >
-          <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-foreground mb-4">
             Nossa Vitrine
           </h2>
-          <div className="w-24 h-1 bg-primary mx-auto rounded-full mb-6" />
-          <p className="text-foreground/70 text-lg max-w-2xl mx-auto">
+          <div className="w-20 sm:w-24 h-1 bg-primary mx-auto rounded-full mb-4 sm:mb-6" />
+          <p className="text-foreground/70 text-base sm:text-lg max-w-2xl mx-auto px-4">
             Explore nossa coleção completa de roupas, bijuterias e acessórios. 
             Peças selecionadas com carinho para valorizar sua beleza única.
           </p>
@@ -49,11 +49,11 @@ const VitrineSection = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="bg-card rounded-2xl overflow-hidden border border-border"
+          className="bg-card rounded-xl sm:rounded-2xl overflow-hidden border border-border"
         >
           <div className="grid lg:grid-cols-2">
             {/* Image */}
-            <div className="h-64 lg:h-auto">
+            <div className="h-48 sm:h-56 md:h-64 lg:h-auto">
               <img 
                 src={vitrineImg} 
                 alt="Vitrine da loja com manequins" 
@@ -62,26 +62,26 @@ const VitrineSection = () => {
             </div>
             
             {/* Content */}
-            <div className="p-8 md:p-12 flex flex-col justify-center">
-              <h3 className="font-display text-2xl md:text-3xl text-card-foreground mb-4">
+            <div className="p-6 sm:p-8 md:p-12 flex flex-col justify-center">
+              <h3 className="font-display text-xl sm:text-2xl md:text-3xl text-card-foreground mb-3 sm:mb-4">
                 Confira nossas peças
               </h3>
               
-              <p className="text-card-foreground/80 mb-8 leading-relaxed">
+              <p className="text-card-foreground/80 mb-6 sm:mb-8 leading-relaxed text-sm sm:text-base">
                 Navegue por nossa vitrine virtual e descubra as últimas tendências em moda feminina. 
                 Do tamanho 36 ao 52, temos opções para todas as mulheres que buscam estilo e conforto.
               </p>
               
               <Link
                 to="/vitrine"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-medium 
+                className="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-medium 
                            rounded-full transition-all duration-300 ease-out
                            bg-secondary text-secondary-foreground
                            hover:shadow-lg hover:scale-105
                            focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2
                            w-fit"
               >
-                <ExternalLink className="w-5 h-5 mr-2" />
+                <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                 Acessar Vitrine
               </Link>
             </div>
