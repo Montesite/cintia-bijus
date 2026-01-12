@@ -37,10 +37,8 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-elegant"
-          : "bg-primary/20 backdrop-blur-sm"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-primary ${
+        isScrolled ? "shadow-elegant" : ""
       }`}
     >
       <div className="section-container">
@@ -57,7 +55,7 @@ const Header = () => {
             <img
               src={logo}
               alt="Cinthia Almeida - Moda Feminina"
-              className={`h-16 w-auto transition-all duration-300 ${!isScrolled ? "brightness-0 invert" : ""}`}
+              className="h-16 w-auto brightness-0 invert"
             />
           </a>
 
@@ -71,11 +69,7 @@ const Header = () => {
                     e.preventDefault();
                     handleNavClick(link.href);
                   }}
-                  className={`font-medium transition-colors duration-200 relative group ${
-                    isScrolled 
-                      ? "text-foreground/80 hover:text-primary" 
-                      : "text-primary-foreground/90 hover:text-primary-foreground"
-                  }`}
+                  className="font-medium transition-colors duration-200 relative group text-primary-foreground/90 hover:text-primary-foreground"
                 >
                   {link.label}
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full" />
@@ -87,11 +81,7 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`md:hidden p-2 transition-colors ${
-              isScrolled 
-                ? "text-foreground hover:text-primary" 
-                : "text-primary-foreground hover:text-primary-foreground/80"
-            }`}
+            className="md:hidden p-2 transition-colors text-primary-foreground hover:text-primary-foreground/80"
             aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
