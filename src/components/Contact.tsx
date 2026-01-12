@@ -34,7 +34,7 @@ const Contact = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="contato" className="section-padding bg-muted">
+    <section id="contato" className="section-padding bg-background">
       <div className="section-container" ref={ref}>
         {/* Section Title */}
         <motion.div
@@ -43,23 +43,24 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="font-display text-4xl md:text-5xl text-primary mb-4">
+          <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4">
             Entre em contato
           </h2>
           <div className="w-24 h-1 bg-secondary mx-auto rounded-full mb-6" />
-          <p className="text-primary/70 text-lg max-w-2xl mx-auto">
+          <p className="text-foreground/70 text-lg max-w-2xl mx-auto">
             Venha nos visitar ou entre em contato. Será um prazer atender você!
           </p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Info */}
+          {/* Contact Info - SEM BORDA = #f8f8f0 (muted) */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
+            className="bg-muted rounded-2xl p-6"
           >
-            <div className="space-y-6">
+            <div className="space-y-4">
               {contactInfo.map((info, index) => (
                 <motion.div
                   key={info.label}
@@ -72,40 +73,40 @@ const Contact = () => {
                     <info.icon className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-sm text-primary/60 mb-1">{info.label}</p>
+                    <p className="text-sm text-muted-foreground/70 mb-1">{info.label}</p>
                     {info.href ? (
                       <a
                         href={info.href}
-                        className="text-primary font-medium hover:text-secondary transition-colors"
+                        className="text-muted-foreground font-medium hover:text-secondary transition-colors"
                         target={info.href.startsWith("http") ? "_blank" : undefined}
                         rel={info.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       >
                         {info.value}
                       </a>
                     ) : (
-                      <p className="text-primary font-medium">{info.value}</p>
+                      <p className="text-muted-foreground font-medium">{info.value}</p>
                     )}
                     {info.subvalue && (
-                      <p className="text-primary/80 text-sm mt-1">{info.subvalue}</p>
+                      <p className="text-muted-foreground/80 text-sm mt-1">{info.subvalue}</p>
                     )}
                   </div>
                 </motion.div>
               ))}
             </div>
 
-            {/* Social Links */}
+            {/* Social Links - COM BORDA */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.4, delay: 0.7 }}
-              className="mt-8 p-6 bg-secondary/50 rounded-xl"
+              className="mt-6 p-6 bg-secondary rounded-xl border border-accent"
             >
-              <p className="text-primary font-medium mb-4">Siga-nos nas redes sociais</p>
+              <p className="text-secondary-foreground font-medium mb-4">Siga-nos nas redes sociais</p>
               <a
                 href="https://www.instagram.com/cinthiaalmeida2?igsh=MWhubTE3amdpaWd4dA=="
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-primary hover:text-secondary transition-colors"
+                className="inline-flex items-center gap-2 text-secondary-foreground hover:text-primary transition-colors"
               >
                 <Instagram className="w-5 h-5" />
                 <span>@cinthiaalmeida2</span>
@@ -113,12 +114,12 @@ const Contact = () => {
             </motion.div>
           </motion.div>
 
-          {/* Map */}
+          {/* Map - COM BORDA */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="h-[400px] lg:h-full min-h-[400px] rounded-2xl overflow-hidden shadow-card border border-secondary"
+            className="h-[400px] lg:h-full min-h-[400px] rounded-2xl overflow-hidden shadow-card border-2 border-secondary"
           >
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d468.5947694073445!2d-43.89496465!3d-19.62808065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa67d5f4d10716b%3A0xdc261d00180ace9a!2sLoja%20Cinthia%20Almeida!5e0!3m2!1spt-BR!2sbr!4v1234567890"
